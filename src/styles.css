@@ -1,35 +1,8 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- * --popover colours dropdown, select, menu and popover panels and follows --card;
- * --accent colours their highlighted item.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -37,8 +10,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -53,106 +24,394 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ivory: var(--ivory);
+  --color-champagne: var(--champagne);
+  --color-sage: var(--sage);
+  --color-beige: var(--beige);
+  --color-olive: var(--olive);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", Arial, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --radius: 0.75rem;
+  --ivory: oklch(0.984 0.014 78.3);
+  --champagne: oklch(0.790 0.091 84.2);
+  --sage: oklch(0.756 0.033 135.1);
+  --beige: oklch(0.917 0.027 80.2);
+  --olive: oklch(0.459 0.035 120.2);
+  --charcoal: oklch(0.267 0.012 78.1);
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: var(--ivory);
+  --card-foreground: var(--charcoal);
+  --popover: var(--ivory);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--olive);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--beige);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--beige);
+  --muted-foreground: oklch(0.51 0.02 78);
+  --accent: var(--sage);
+  --accent-foreground: var(--charcoal);
+  --border: oklch(0.85 0.032 82);
+  --input: oklch(0.85 0.032 82);
+  --ring: var(--champagne);
+  --shadow-gold: 0 24px 70px oklch(0.459 0.035 120.2 / 0.1);
+  --shadow-card: 0 12px 44px oklch(0.267 0.012 78.1 / 0.07);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
+  * { box-sizing: border-box; border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; }
+  a { color: inherit; }
+  ::selection { background: oklch(0.79 0.091 84.2 / 0.32); color: var(--charcoal); }
+}
+
+.wedding-page { overflow: clip; background: var(--ivory); }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-160%); background: var(--olive); color: var(--ivory); padding: 12px 18px; }
+.skip-link:focus { transform: translateY(0); }
+.site-header { position: absolute; z-index: 20; top: 0; left: 50%; display: flex; width: min(1320px, calc(100% - 72px)); height: 94px; align-items: center; justify-content: space-between; transform: translateX(-50%); border-bottom: 1px solid oklch(0.459 0.035 120.2 / .16); }
+.brand-lockup { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
+.brand-monogram { display: inline-flex; align-items: center; gap: 3px; color: var(--olive); font: 500 25px/1 "Playfair Display", Georgia, serif; letter-spacing: -.08em; }
+.brand-monogram span { color: var(--champagne); font-size: 15px; font-style: italic; }
+.brand-caption { color: var(--olive); font-size: 9px; line-height: 1.5; letter-spacing: .13em; text-transform: uppercase; }
+.top-nav { display: flex; align-items: center; gap: clamp(24px, 3.4vw, 52px); }
+.top-nav a, .header-cta, .footer-nav a { color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: color .2s ease; }
+.top-nav a:hover, .footer-nav a:hover { color: var(--champagne); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--champagne); padding: 10px 0; }
+.header-cta svg { width: 14px; height: 14px; }
+
+.hero-section { position: relative; display: flex; min-height: min(900px, 100svh); align-items: center; padding: 132px 36px 88px; background: radial-gradient(ellipse at 74% 49%, oklch(0.917 0.027 80.2 / .72), transparent 49%), var(--ivory); isolation: isolate; }
+.hero-section::before, .hero-section::after { position: absolute; z-index: -1; content: ""; pointer-events: none; }
+.hero-section::before { inset: 20px; border: 1px solid oklch(0.790 0.091 84.2 / .43); }
+.hero-section::after { inset: 27px; border: 1px solid oklch(0.790 0.091 84.2 / .22); }
+.hero-content { display: grid; width: min(1240px, 100%); min-height: 620px; grid-template-columns: minmax(0, .92fr) minmax(360px, 1fr); align-items: center; margin: auto; }
+.hero-copy { position: relative; z-index: 2; padding: 32px 25px; text-align: center; }
+.ganesha-illustration { width: 58px; height: 58px; color: var(--champagne); }
+.hero-copy .ganesha-illustration { width: 65px; height: 65px; margin-bottom: 2px; }
+.ganesha-mantra { margin: 0 0 22px; color: var(--olive); font: 500 17px/1.5 "Cormorant Garamond", Georgia, serif; letter-spacing: .05em; }
+.hero-kicker, .section-eyebrow { color: var(--olive); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.hero-kicker { margin: 0 0 24px; }
+.hero-title { display: flex; flex-direction: column; align-items: center; margin: 0; color: var(--olive); font: 400 clamp(4rem, 7.1vw, 7rem)/.86 "Playfair Display", Georgia, serif; letter-spacing: -.075em; }
+.hero-title span:last-child { font-style: italic; }
+.hero-title em { margin: 8px 0 3px; color: var(--champagne); font: 400 .42em/.85 "Cormorant Garamond", Georgia, serif; }
+.hero-subtitle { margin: 24px 0 18px; color: var(--charcoal); font: italic 500 18px/1.3 "Cormorant Garamond", Georgia, serif; letter-spacing: .025em; }
+.hero-rule, .section-flourish, .footer-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--champagne); }
+.hero-rule { margin: 0 auto 15px; }
+.hero-rule i, .section-flourish i, .footer-ornament i { display: block; width: 43px; height: 1px; background: var(--champagne); }
+.hero-rule span, .section-flourish b, .footer-ornament span { font-size: 13px; font-weight: 400; }
+.hero-save-date { margin: 0 0 4px; color: var(--olive); font-size: 8px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.hero-date { margin: 0; color: var(--charcoal); font: 500 17px/1.4 "Cormorant Garamond", Georgia, serif; letter-spacing: .14em; }
+.hero-time { margin: 4px 0 13px; color: var(--olive); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.hero-time span { margin: 0 5px; color: var(--champagne); }
+.hero-venue { margin: 0; color: var(--charcoal); font: 600 10px/1.6 "Inter", Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.hero-venue span { color: var(--muted-foreground); font-size: 9px; font-weight: 400; }
+.button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 11px; border: 1px solid transparent; padding: 0 22px; color: var(--ivory); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; cursor: pointer; }
+.button:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.button:focus-visible, .header-cta:focus-visible, .top-nav a:focus-visible, .footer-nav a:focus-visible, .text-link:focus-visible, .scroll-cue:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
+.button svg { width: 15px; height: 15px; }
+.button-primary { background: var(--olive); color: var(--ivory); }
+.button-primary:hover { background: var(--charcoal); }
+.hero-button { margin-top: 22px; }
+.hero-button svg { width: 13px; height: 13px; }
+.hero-family { margin: 21px 0 0; color: var(--olive); font-size: 8px; font-weight: 600; letter-spacing: .18em; }
+.hero-art { position: relative; display: flex; height: 610px; align-items: center; justify-content: center; }
+.hero-art .mandap-illustration { width: min(100%, 550px); height: 100%; color: var(--champagne); filter: drop-shadow(0 18px 22px oklch(0.459 0.035 120.2 / .08)); }
+.hero-art-note { position: absolute; right: 3%; bottom: 23px; color: var(--olive); font: italic 14px "Cormorant Garamond", Georgia, serif; letter-spacing: .1em; }
+.scroll-cue { position: absolute; bottom: 28px; left: 50%; display: flex; align-items: center; gap: 9px; transform: translateX(-50%); color: var(--olive); font-size: 8px; font-weight: 600; letter-spacing: .18em; text-decoration: none; text-transform: uppercase; }
+.scroll-cue svg { width: 14px; height: 14px; animation: cue-bob 2.2s ease-in-out infinite; }
+.hero-side-note { position: absolute; right: 36px; bottom: 50%; transform: rotate(90deg) translateX(50%); transform-origin: right bottom; color: var(--olive); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+.hero-petals span { position: absolute; z-index: -1; width: 8px; height: 13px; border: 1px solid oklch(0.790 0.091 84.2 / .4); border-radius: 100% 0 100% 0; animation: petal-drift 9s ease-in-out infinite; }
+.hero-petals span:nth-child(1) { top: 24%; left: 12%; animation-delay: -1s; }
+.hero-petals span:nth-child(2) { top: 35%; left: 47%; animation-delay: -4s; }
+.hero-petals span:nth-child(3) { top: 19%; right: 17%; animation-delay: -6s; }
+.hero-petals span:nth-child(4) { bottom: 24%; left: 18%; animation-delay: -3s; }
+.hero-petals span:nth-child(5) { bottom: 31%; right: 13%; animation-delay: -5s; }
+.hero-petals span:nth-child(6) { top: 52%; right: 40%; animation-delay: -7s; }
+.hero-petals span:nth-child(7) { top: 15%; left: 63%; animation-delay: -2s; }
+
+.section-pad { padding: 108px 32px; }
+.section-wrap { width: min(1180px, 100%); margin: 0 auto; }
+.section-heading { max-width: 720px; margin: 0 auto 52px; text-align: center; }
+.section-heading .section-eyebrow { display: block; }
+.section-flourish { margin: 15px auto 13px; }
+.section-flourish i { width: 32px; }
+.section-flourish b { font-size: 11px; }
+.section-heading h2, .venue-copy h2, .family-card h2, .share-card h2 { margin: 0; color: var(--olive); font: 400 clamp(2.2rem, 4vw, 3.8rem)/1.08 "Playfair Display", Georgia, serif; letter-spacing: -.045em; }
+.section-heading > p { margin: 15px 0 0; color: var(--muted-foreground); font: 400 20px/1.4 "Cormorant Garamond", Georgia, serif; }
+
+.invitation-section { position: relative; padding-top: 96px; padding-bottom: 105px; background: var(--beige); }
+.invitation-card { position: relative; width: min(900px, 100%); margin: 0 auto; border: 1px solid oklch(0.790 0.091 84.2 / .72); outline: 1px solid oklch(0.790 0.091 84.2 / .42); outline-offset: 7px; padding: clamp(44px, 7vw, 82px) clamp(22px, 8vw, 105px); background: var(--ivory); box-shadow: var(--shadow-gold); text-align: center; }
+.invitation-card::before { position: absolute; inset: 13px; border: 1px solid oklch(0.790 0.091 84.2 / .25); content: ""; pointer-events: none; }
+.invitation-card > * { position: relative; z-index: 1; }
+.invitation-card > .ganesha-illustration { width: 52px; height: 52px; margin-bottom: 13px; }
+.invitation-card .section-heading { margin-bottom: 29px; }
+.invitation-card .section-heading h2 { font-size: clamp(2rem, 4vw, 3.35rem); }
+.invitation-corner { position: absolute; z-index: 2; color: var(--champagne); font: 28px/1 "Cormorant Garamond", Georgia, serif; }
+.invitation-corner--tl { top: 17px; left: 20px; }
+.invitation-corner--tr { top: 17px; right: 20px; transform: scaleX(-1); }
+.invitation-corner--bl { bottom: 17px; left: 20px; transform: scaleY(-1); }
+.invitation-corner--br { right: 20px; bottom: 17px; transform: scale(-1); }
+.invitation-message { max-width: 640px; margin: 0 auto 14px; color: var(--charcoal); font: 400 clamp(1.25rem, 2.3vw, 1.55rem)/1.55 "Cormorant Garamond", Georgia, serif; }
+.family-signature { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 29px; color: var(--olive); font-size: 9px; font-weight: 600; letter-spacing: .16em; }
+.family-signature em { color: var(--champagne); font: italic 28px "Cormorant Garamond", Georgia, serif; }
+
+.couple-section { background: var(--ivory); }
+.couple-section .section-heading { margin-bottom: 43px; }
+.couple-grid { position: relative; display: grid; width: min(940px, 100%); grid-template-columns: 1fr 1fr; gap: clamp(34px, 9vw, 130px); margin: 0 auto; }
+.couple-person { text-align: center; }
+.couple-person--groom { margin-top: 72px; }
+.portrait-frame { position: relative; width: 100%; max-width: 345px; aspect-ratio: .79; margin: 0 auto 23px; padding: 9px; border: 1px solid var(--champagne); background: var(--beige); }
+.portrait-frame::after { position: absolute; z-index: 1; inset: 16px; border: 1px solid oklch(0.790 0.091 84.2 / .62); content: ""; pointer-events: none; }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait-placeholder { position: relative; display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, oklch(0.984 0.014 78.3 / .75), transparent 46%), linear-gradient(160deg, var(--beige), oklch(0.756 0.033 135.1 / .38)); }
+.portrait-placeholder::before, .portrait-placeholder::after { position: absolute; width: 68%; height: 68%; border: 1px solid oklch(0.790 0.091 84.2 / .35); border-radius: 50%; content: ""; }
+.portrait-placeholder::after { width: 52%; height: 52%; border-style: dotted; }
+.portrait-orbit { position: absolute; width: 130px; height: 130px; border: 1px solid oklch(0.790 0.091 84.2 / .58); border-radius: 50%; }
+.portrait-orbit i { position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border: 1px solid var(--champagne); border-radius: 50%; background: var(--ivory); }
+.portrait-orbit i:nth-child(2) { top: calc(50% - 5px); left: auto; right: -5px; }
+.portrait-orbit i:nth-child(3) { top: auto; bottom: -5px; }
+.portrait-orbit i:nth-child(4) { top: calc(50% - 5px); left: -5px; }
+.portrait-monogram { z-index: 1; color: var(--olive); font: italic 96px/.9 "Playfair Display", Georgia, serif; opacity: .78; }
+.portrait-placeholder-label { position: absolute; bottom: 25px; z-index: 2; color: var(--olive); font-size: 7px; letter-spacing: .17em; text-transform: uppercase; }
+.couple-role { color: var(--champagne); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.couple-person h3 { margin: 8px 0 0; color: var(--olive); font: 400 clamp(1.8rem, 3vw, 2.7rem)/1.15 "Playfair Display", Georgia, serif; }
+.photo-edit-note { margin: 7px 0 0; color: var(--muted-foreground); font: italic 16px "Cormorant Garamond", Georgia, serif; }
+.couple-ampersand { position: absolute; top: 40%; left: 50%; z-index: 2; display: grid; width: 63px; height: 63px; place-items: center; transform: translate(-50%, -50%); border: 1px solid var(--champagne); border-radius: 50%; background: var(--ivory); color: var(--champagne); font: italic 36px "Cormorant Garamond", Georgia, serif; }
+
+.events-section { background: var(--beige); }
+.events-section .section-heading { margin-bottom: 55px; }
+.events-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.events-grid::before { position: absolute; top: 26px; right: 11%; left: 11%; height: 1px; background: oklch(0.790 0.091 84.2 / .62); content: ""; }
+.event-card { position: relative; display: flex; min-height: 315px; flex-direction: column; align-items: flex-start; padding: 26px 23px 24px; border: 1px solid oklch(0.790 0.091 84.2 / .5); background: var(--ivory); box-shadow: var(--shadow-card); }
+.event-card::before { position: absolute; top: 20px; left: 50%; width: 11px; height: 11px; transform: translateX(-50%); border: 2px solid var(--champagne); border-radius: 50%; background: var(--beige); content: ""; }
+.event-number { align-self: flex-end; color: var(--champagne); font-size: 8px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.event-icon { display: grid; width: 39px; height: 39px; place-items: center; margin: 28px 0 19px; border: 1px solid oklch(0.790 0.091 84.2 / .6); border-radius: 50%; color: var(--olive); }
+.event-icon svg { width: 17px; height: 17px; stroke-width: 1.5; }
+.event-card h3 { margin: 0; color: var(--olive); font: 500 20px/1.15 "Playfair Display", Georgia, serif; }
+.event-date { margin: 11px 0 4px; color: var(--muted-foreground); font-size: 9px; letter-spacing: .07em; }
+.event-time { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--charcoal); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+.event-time svg { width: 13px; height: 13px; color: var(--champagne); }
+.event-description { margin: auto 0 0; padding-top: 18px; color: var(--muted-foreground); font: 400 16px/1.35 "Cormorant Garamond", Georgia, serif; }
+.event-card--featured { min-height: 340px; transform: translateY(-12px); border-color: var(--olive); background: var(--olive); }
+.event-card--featured::before { border-color: var(--ivory); background: var(--champagne); }
+.event-card--featured .event-number, .event-card--featured .event-icon, .event-card--featured h3, .event-card--featured .event-date, .event-card--featured .event-time, .event-card--featured .event-description { color: var(--ivory); }
+.event-card--featured .event-icon { border-color: oklch(0.984 0.014 78.3 / .5); }
+.event-card--featured .event-icon svg { color: var(--champagne); }
+.event-card--featured .event-description { color: oklch(0.984 0.014 78.3 / .74); }
+.event-card--featured .event-time svg { color: var(--champagne); }
+.event-muhurta { margin-top: 14px; color: var(--champagne); font-size: 7px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.events-venue-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 33px 0 0; color: var(--olive); font-size: 9px; letter-spacing: .08em; text-align: center; }
+.events-venue-note svg { width: 14px; height: 14px; color: var(--champagne); }
+
+.countdown-section { position: relative; overflow: hidden; padding: 91px 24px 98px; background: var(--olive); color: var(--ivory); text-align: center; }
+.countdown-section::before, .countdown-section::after { position: absolute; inset: 18px; border: 1px solid oklch(0.790 0.091 84.2 / .3); content: ""; pointer-events: none; }
+.countdown-section::after { inset: 24px; border-color: oklch(0.790 0.091 84.2 / .16); }
+.countdown-wreath { position: absolute; top: -65px; right: calc(50% - 280px); color: oklch(0.790 0.091 84.2 / .1); font: 330px/.9 "Cormorant Garamond", Georgia, serif; }
+.countdown-inner { position: relative; z-index: 1; }
+.countdown-section .section-eyebrow { color: var(--champagne); }
+.countdown-section h2 { margin: 14px 0 0; color: var(--ivory); font: 400 clamp(2.2rem, 4vw, 3.5rem)/1.08 "Playfair Display", Georgia, serif; }
+.countdown-date { margin: 13px 0 37px; color: oklch(0.984 0.014 78.3 / .72); font: 400 18px "Cormorant Garamond", Georgia, serif; }
+.countdown-grid { display: grid; width: min(650px, 100%); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 auto; }
+.countdown-unit { display: flex; min-height: 102px; flex-direction: column; justify-content: center; border: 1px solid oklch(0.790 0.091 84.2 / .43); background: oklch(0.267 0.012 78.1 / .13); }
+.countdown-number { color: var(--champagne); font: 400 clamp(2.5rem, 5vw, 4rem)/1 "Playfair Display", Georgia, serif; font-variant-numeric: tabular-nums; }
+.countdown-label { margin-top: 9px; color: var(--ivory); font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
+
+.venue-section { background: var(--ivory); }
+.venue-wrap { display: grid; width: min(1120px, 100%); grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(45px, 8vw, 110px); margin: 0 auto; }
+.venue-art-card { position: relative; display: flex; min-height: 470px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid oklch(0.790 0.091 84.2 / .5); background: var(--beige); }
+.venue-art-card::before, .venue-art-card::after { position: absolute; inset: 15px; border: 1px solid oklch(0.790 0.091 84.2 / .3); content: ""; }
+.venue-art-card::after { inset: 22px; border-color: oklch(0.790 0.091 84.2 / .18); }
+.venue-art-kicker, .venue-art-caption { position: absolute; z-index: 2; color: var(--olive); font-size: 8px; letter-spacing: .18em; text-align: center; text-transform: uppercase; }
+.venue-art-kicker { top: 37px; }
+.venue-art-caption { bottom: 37px; font: italic 16px "Cormorant Garamond", Georgia, serif; letter-spacing: .06em; text-transform: none; }
+.venue-art { position: absolute; inset: 45px 20px 35px; display: grid; place-items: center; }
+.venue-art .mandap-illustration { width: min(100%, 440px); height: 100%; color: var(--champagne); }
+.venue-copy .section-eyebrow { display: block; }
+.section-flourish--left { justify-content: flex-start; margin: 14px 0 18px; }
+.venue-copy h2 { margin-bottom: 24px; }
+.venue-name { margin: 0 0 10px; color: var(--charcoal); font: 500 21px "Playfair Display", Georgia, serif; }
+.venue-copy address { display: flex; flex-direction: column; color: var(--muted-foreground); font: normal 17px/1.55 "Cormorant Garamond", Georgia, serif; }
+.venue-meta { display: grid; gap: 11px; margin: 26px 0 27px; padding: 19px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.venue-meta > div { display: flex; align-items: center; gap: 11px; color: var(--olive); font-size: 10px; letter-spacing: .04em; }
+.venue-meta svg { width: 15px; height: 15px; color: var(--champagne); }
+.venue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.venue-actions .button { min-height: 46px; }
+.text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--olive); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+.text-link svg { width: 14px; height: 14px; color: var(--champagne); }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.family-section { background: var(--beige); }
+.family-card { width: min(920px, 100%); margin: 0 auto; padding: clamp(40px, 7vw, 76px); border: 1px solid oklch(0.790 0.091 84.2 / .62); outline: 1px solid oklch(0.790 0.091 84.2 / .35); outline-offset: 7px; background: var(--ivory); text-align: center; }
+.family-card > .section-eyebrow { display: block; }
+.family-card h2 { max-width: 620px; margin: 0 auto; }
+.family-invitation-message { max-width: 610px; margin: 22px auto 0; color: var(--charcoal); font: 400 20px/1.45 "Cormorant Garamond", Georgia, serif; }
+.family-signature--large { margin: 27px 0 37px; }
+.family-placeholder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding-top: 27px; border-top: 1px solid var(--border); }
+.family-placeholder { display: flex; flex-direction: column; align-items: center; gap: 11px; color: var(--olive); font: 500 16px "Cormorant Garamond", Georgia, serif; }
+.family-placeholder i { display: block; width: 54px; height: 1px; background: var(--champagne); }
+.family-placeholder small { color: var(--muted-foreground); font: 400 8px "Inter", Arial, sans-serif; letter-spacing: .02em; }
+
+.gallery-section { background: var(--ivory); }
+.gallery-section .section-heading { margin-bottom: 39px; }
+.gallery-grid { display: grid; grid-template-columns: 1.06fr .94fr 1fr; align-items: start; gap: 20px; }
+.gallery-tile-wrap--2 { margin-top: 47px; }
+.gallery-tile-wrap--3 { margin-top: 15px; }
+.gallery-tile { position: relative; display: flex; width: 100%; aspect-ratio: .84; flex-direction: column; overflow: hidden; border: 1px solid oklch(0.790 0.091 84.2 / .72); padding: 8px; background: var(--beige); text-align: left; cursor: pointer; }
+.gallery-tile--2 { aspect-ratio: .95; }
+.gallery-tile--3 { aspect-ratio: .82; }
+.gallery-tile:hover .gallery-placeholder-art { transform: scale(1.025); }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-placeholder-art { position: relative; display: grid; flex: 1; place-items: center; overflow: hidden; transition: transform .45s ease; }
+.gallery-tile--1 .gallery-placeholder-art { background: radial-gradient(ellipse at center, var(--ivory), oklch(0.756 0.033 135.1 / .42)); }
+.gallery-tile--2 .gallery-placeholder-art { background: radial-gradient(ellipse at center, var(--ivory), oklch(0.790 0.091 84.2 / .31)); }
+.gallery-tile--3 .gallery-placeholder-art { background: radial-gradient(ellipse at center, var(--ivory), oklch(0.917 0.027 80.2)); }
+.gallery-ring { position: absolute; width: 140px; height: 140px; border: 1px solid oklch(0.790 0.091 84.2 / .65); border-radius: 50%; }
+.gallery-ring::before, .gallery-ring::after { position: absolute; inset: 12px; border: 1px solid oklch(0.790 0.091 84.2 / .4); border-radius: 50%; content: ""; }
+.gallery-ring::after { inset: -14px; border-style: dashed; }
+.gallery-ring i { position: absolute; top: 50%; left: 50%; width: 22px; height: 38px; transform: translate(-50%, -96%); border: 1px solid oklch(0.790 0.091 84.2 / .62); border-radius: 100% 0 100% 0; transform-origin: bottom center; }
+.gallery-ring i:nth-child(2) { transform: translate(-3%, -50%) rotate(90deg); }
+.gallery-ring i:nth-child(3) { transform: translate(-50%, -4%) rotate(180deg); }
+.gallery-ring i:nth-child(4) { transform: translate(-97%, -50%) rotate(270deg); }
+.gallery-placeholder-number { position: relative; z-index: 1; color: var(--olive); font: italic 39px "Playfair Display", Georgia, serif; }
+.gallery-placeholder-copy { position: absolute; bottom: 25px; color: var(--olive); font-size: 7px; line-height: 1.6; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+.gallery-tile-caption { display: flex; align-items: center; justify-content: space-between; padding: 15px 9px 7px; color: var(--olive); font: 500 17px "Cormorant Garamond", Georgia, serif; }
+.gallery-tile-caption svg { width: 14px; height: 14px; color: var(--champagne); }
+.lightbox-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 25px; background: oklch(0.267 0.012 78.1 / .76); backdrop-filter: blur(7px); }
+.lightbox-dialog { position: relative; display: flex; width: min(650px, 100%); max-height: 90vh; flex-direction: column; align-items: center; padding: 20px; border: 1px solid var(--champagne); background: var(--ivory); box-shadow: var(--shadow-gold); }
+.lightbox-close { position: absolute; z-index: 2; top: 30px; right: 30px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--champagne); border-radius: 50%; background: var(--ivory); color: var(--olive); cursor: pointer; }
+.lightbox-close svg { width: 17px; height: 17px; }
+.lightbox-dialog > img, .lightbox-placeholder { display: grid; width: 100%; max-height: 72vh; aspect-ratio: .95; place-items: center; object-fit: contain; background: var(--beige); }
+.lightbox-placeholder { position: relative; overflow: hidden; background: radial-gradient(ellipse at center, var(--ivory), oklch(0.756 0.033 135.1 / .42)); }
+.lightbox-placeholder .gallery-placeholder-copy { bottom: 18%; font-size: 9px; }
+.lightbox-placeholder .gallery-placeholder-number { font-size: 64px; }
+.lightbox-dialog > p { margin: 14px 0 0; color: var(--olive); font: 500 19px "Cormorant Garamond", Georgia, serif; }
+
+.share-section { padding: 75px 28px; background: var(--beige); }
+.share-card { position: relative; width: min(850px, 100%); margin: auto; padding: 56px 25px 60px; border: 1px solid oklch(0.790 0.091 84.2 / .62); background: var(--ivory); text-align: center; }
+.share-ornament { position: absolute; top: -15px; left: 50%; display: grid; width: 31px; height: 31px; transform: translateX(-50%); place-items: center; border: 1px solid var(--champagne); border-radius: 50%; background: var(--ivory); color: var(--champagne); font-size: 15px; }
+.share-card h2 { margin-top: 13px; }
+.share-card > p:not(.section-eyebrow) { margin: 12px auto 22px; color: var(--muted-foreground); font: 400 19px "Cormorant Garamond", Georgia, serif; }
+
+.site-footer { position: relative; padding: 73px 24px 42px; background: var(--olive); color: var(--ivory); text-align: center; }
+.footer-ornament { margin-bottom: 20px; color: var(--champagne); }
+.footer-ornament i { width: 52px; background: oklch(0.790 0.091 84.2 / .6); }
+.site-footer .section-eyebrow { color: var(--champagne); }
+.footer-message { max-width: 510px; margin: 16px auto 28px; color: oklch(0.984 0.014 78.3 / .82); font: 400 20px/1.4 "Cormorant Garamond", Georgia, serif; }
+.footer-couple { margin: 0; color: var(--ivory); font: 400 clamp(2.7rem, 6vw, 5rem)/1 "Playfair Display", Georgia, serif; letter-spacing: -.06em; }
+.footer-couple em { color: var(--champagne); font: italic .7em "Cormorant Garamond", Georgia, serif; }
+.footer-date { margin: 17px 0 0; color: var(--champagne); font-size: 9px; letter-spacing: .2em; }
+.footer-family { margin: 22px 0 15px; color: oklch(0.984 0.014 78.3 / .8); font-size: 8px; letter-spacing: .17em; }
+.site-footer .ganesha-illustration { width: 43px; height: 43px; color: var(--champagne); }
+.footer-mantra { margin: 4px 0 28px; color: var(--champagne); font: 500 17px "Cormorant Garamond", Georgia, serif; }
+.footer-nav { display: flex; justify-content: center; gap: 25px; padding-top: 22px; border-top: 1px solid oklch(0.984 0.014 78.3 / .18); }
+.footer-nav a { color: oklch(0.984 0.014 78.3 / .7); font-size: 8px; }
+
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes petal-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: .32; } 50% { transform: translate3d(8px, -15px, 0) rotate(28deg); opacity: .72; } }
+
+@media (max-width: 980px) {
+  .site-header { width: calc(100% - 54px); }
+  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(300px, .92fr); }
+  .hero-title { font-size: clamp(4rem, 8vw, 6.2rem); }
+  .hero-art { height: 540px; }
+  .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .events-grid::before { display: none; }
+  .event-card, .event-card--featured { min-height: 290px; transform: none; }
+  .event-card::before { top: -6px; left: 26px; }
+  .venue-wrap { gap: 45px; }
+  .venue-art-card { min-height: 430px; }
+}
+
+@media (max-width: 700px) {
+  .site-header { width: calc(100% - 38px); height: 74px; }
+  .brand-caption { display: none; }
+  .top-nav { display: none; }
+  .header-cta { font-size: 8px; }
+  .hero-section { min-height: auto; padding: 100px 24px 70px; }
+  .hero-section::before { inset: 10px; }
+  .hero-section::after { inset: 16px; }
+  .hero-content { min-height: 0; grid-template-columns: 1fr; }
+  .hero-copy { padding: 29px 5px 0; }
+  .hero-title { font-size: clamp(4.2rem, 15vw, 6.7rem); }
+  .hero-art { height: min(92vw, 455px); margin-top: -6px; }
+  .hero-art .mandap-illustration { width: min(100%, 410px); }
+  .hero-art-note { right: 8%; bottom: 5px; font-size: 12px; }
+  .hero-side-note { display: none; }
+  .scroll-cue { bottom: 18px; font-size: 7px; }
+  .hero-petals span:nth-child(2), .hero-petals span:nth-child(6) { display: none; }
+  .section-pad { padding: 78px 22px; }
+  .section-heading { margin-bottom: 37px; }
+  .invitation-section { padding-top: 69px; padding-bottom: 74px; }
+  .invitation-card { padding: 42px 25px; }
+  .invitation-message { font-size: 20px; }
+  .couple-grid { gap: 20px; }
+  .couple-person--groom { margin-top: 42px; }
+  .portrait-frame { margin-bottom: 17px; padding: 6px; }
+  .portrait-frame::after { inset: 11px; }
+  .portrait-monogram { font-size: 68px; }
+  .portrait-orbit { width: 85px; height: 85px; }
+  .couple-ampersand { top: 37%; width: 47px; height: 47px; font-size: 29px; }
+  .couple-person h3 { font-size: clamp(1.3rem, 5vw, 2rem); }
+  .photo-edit-note { font-size: 14px; }
+  .event-card { padding: 23px 19px; }
+  .event-card h3 { font-size: 18px; }
+  .countdown-section { padding: 77px 22px 82px; }
+  .countdown-grid { gap: 7px; }
+  .countdown-unit { min-height: 82px; }
+  .countdown-number { font-size: clamp(2rem, 10vw, 3rem); }
+  .countdown-label { font-size: 7px; }
+  .venue-wrap { grid-template-columns: 1fr; gap: 39px; }
+  .venue-art-card { min-height: 380px; }
+  .venue-copy { padding: 0 3px; }
+  .family-card { padding: 42px 23px; }
+  .family-invitation-message { font-size: 18px; }
+  .family-placeholder-grid { grid-template-columns: 1fr; gap: 21px; }
+  .family-placeholder small { font-size: 8px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 13px; }
+  .gallery-tile-wrap--2 { margin-top: 28px; }
+  .gallery-tile-wrap--3 { grid-column: 1 / -1; width: min(75%, 340px); margin: 5px auto 0; }
+  .share-section { padding: 61px 22px; }
+  .share-card { padding: 48px 23px; }
+  .footer-nav { flex-wrap: wrap; gap: 13px 20px; }
+}
+
+@media (max-width: 420px) {
+  .hero-title { font-size: 16vw; }
+  .ganesha-mantra { font-size: 15px; }
+  .hero-subtitle { font-size: 16px; }
+  .hero-date { font-size: 15px; }
+  .hero-button { padding: 0 15px; font-size: 8px; }
+  .events-grid { grid-template-columns: 1fr; }
+  .event-card, .event-card--featured { min-height: 245px; }
+  .event-icon { margin: 19px 0 14px; }
+  .event-description { margin-top: 18px; }
+  .venue-art-card { min-height: 320px; }
+  .venue-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-tile-wrap--2, .gallery-tile-wrap--3 { grid-column: auto; width: 100%; margin: 0; }
+  .gallery-tile, .gallery-tile--2, .gallery-tile--3 { aspect-ratio: 1.05; }
+  .gallery-tile-caption { font-size: 16px; }
+  .lightbox-backdrop { padding: 15px; }
+  .lightbox-dialog { padding: 12px; }
+  .lightbox-close { top: 20px; right: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
