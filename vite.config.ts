@@ -10,10 +10,13 @@ export default defineConfig({
   },
   plugins: [
     tanstackStart({
-      // Redirect TanStack Start's bundled server entry to src/server.ts
       server: { entry: "server" },
+      // SPA mode: pre-renders an HTML shell so Vercel can serve static files
+      spa: {
+        enabled: true,
+        maskPath: "/",
+      },
     }),
-    // react plugin must come after tanstackStart
     viteReact(),
     tailwindcss(),
     tsconfigPaths(),
