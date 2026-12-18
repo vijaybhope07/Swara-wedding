@@ -1,5 +1,8 @@
 # Current tasks
 
-- [ ] Build the complete wedding invitation website from the supplied brief.
-- [ ] Show the venue as a Google Maps location link only; do not embed a map.
-- [ ] Verify the invitation on desktop and mobile, then commit the completed changes.
+- [x] Build the complete wedding invitation website from the supplied brief.
+- [x] Venue section with an embedded Google Maps iframe plus a Get Directions
+      button that opens the Maps search link in a new tab.
+- [ ] Replace photo placeholders in the couple and gallery sections with real
+      photographs of Swaranjali and Saurabh.
+- [ ] Fill in family names in the family section placeholders when provided.

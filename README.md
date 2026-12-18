@@ -1,24 +1,27 @@
-# Vows At This Place
+# Swaranjali & Saurabh — Wedding Invitation
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/50ae435c-21ce-4aa7-acc5-30f29bc5956e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Luxury Hindu wedding invitation website for Swaranjali Jadhav and Saurabh Ahirekar
+(01 January 2027 · 3:43 PM · Shripati Mangal Karyalaya, Satara), built with
+TanStack Start, React 19, and Tailwind CSS.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Build
+
+```sh
+npm run build
+```
+
+## Stack
+
+- [TanStack Start](https://tanstack.com/start) — SSR framework
+- [TanStack Router](https://tanstack.com/router) — file-based routing
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com) component primitives
