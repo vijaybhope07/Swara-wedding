@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { useState } from "react";
 
 import { wedding, buildWhatsAppShareUrl } from "@/config/wedding";
 import { GaneshaIllustration, HeroPetals, MandapIllustration } from "./Ornaments";
@@ -10,8 +11,19 @@ const stagger = (delay: number) => ({
   transition: { duration: 1.1, delay, ease: [0.22, 0.61, 0.36, 1] },
 });
 
+const NAV_LINKS = [
+  { href: "#invitation", label: "Invitation" },
+  { href: "#couple",     label: "Couple" },
+  { href: "#events",     label: "Events" },
+  { href: "#venue",      label: "Venue" },
+  { href: "#gallery",    label: "Gallery" },
+  { href: "#share",      label: "Share" },
+];
+
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const motionProps = (delay: number) =>
     reduceMotion ? {} : stagger(delay);
 
@@ -19,6 +31,8 @@ export function HeroSection() {
     const siteUrl = typeof window === "undefined" ? "" : window.location.origin;
     window.open(buildWhatsAppShareUrl(siteUrl), "_blank", "noopener,noreferrer");
   };
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="wedding-page" id="top">
@@ -33,18 +47,47 @@ export function HeroSection() {
             01 · 01 · 2027
           </span>
         </a>
+
+        {/* Desktop nav */}
         <nav className="top-nav" aria-label="Wedding sections">
-          <a href="#invitation">Invitation</a>
-          <a href="#couple">Couple</a>
-          <a href="#events">Events</a>
-          <a href="#venue">Venue</a>
-          <a href="#gallery">Gallery</a>
+          {NAV_LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
-        <button type="button" className="header-cta" onClick={shareOnWhatsApp}>
-          Share Invite
-          <MessageCircle aria-hidden="true" />
-        </button>
+
+        <div className="header-right">
+          <button type="button" className="header-cta" onClick={shareOnWhatsApp}>
+            Share Invite
+            <MessageCircle aria-hidden="true" />
+          </button>
+          {/* Hamburger — mobile only */}
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile nav drawer */}
+      {menuOpen && (
+        <div className="mobile-nav-drawer" role="dialog" aria-label="Navigation">
+          <div className="mobile-nav-backdrop" onClick={closeMenu} aria-hidden="true" />
+          <nav className="mobile-nav" aria-label="Wedding sections">
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="mobile-nav-link" onClick={closeMenu}>
+                {l.label}
+              </a>
+            ))}
+            <button type="button" className="mobile-nav-share" onClick={() => { shareOnWhatsApp(); closeMenu(); }}>
+              <MessageCircle aria-hidden="true" />
+              Share Invite
+            </button>
+          </nav>
+        </div>
+      )}
 
       <section className="hero-section" aria-label="Wedding welcome">
         <HeroPetals />

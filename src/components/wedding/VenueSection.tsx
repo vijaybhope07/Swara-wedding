@@ -33,7 +33,7 @@ export function VenueSection() {
             <h2 id="venue-heading">{wedding.venue.name}</h2>
             <address>
               {wedding.venue.addressLines.map((line) => (
-                <span key={line}>{line}</span>
+                <span key={line} style={{ display: "block" }}>{line}</span>
               ))}
             </address>
 

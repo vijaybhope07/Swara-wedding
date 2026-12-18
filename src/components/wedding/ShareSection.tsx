@@ -24,14 +24,14 @@ export function ShareSection() {
           <div className="share-actions">
             <button
               type="button"
-              className="button button-primary"
+              className="button button-primary share-btn"
               onClick={shareOnWhatsApp}
             >
               Invite Your Loved Ones
               <MessageCircle aria-hidden="true" />
             </button>
             <a
-              className="button button-outline"
+              className="button button-outline share-btn"
               href={buildGoogleCalendarUrl()}
               target="_blank"
               rel="noopener noreferrer"

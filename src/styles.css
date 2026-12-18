@@ -325,6 +325,83 @@
 @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 @keyframes petal-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: .32; } 50% { transform: translate3d(8px, -15px, 0) rotate(28deg); opacity: .72; } }
 
+/* ── Mobile nav drawer ───────────────────────────────────────────────────── */
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 55%);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--olive);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mobile-menu-btn svg { width: 18px; height: 18px; }
+
+.mobile-nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.mobile-nav-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(41,37,31,0.42);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 0; right: 0;
+  width: min(80vw, 280px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 90px 24px 40px;
+  background: var(--ivory);
+  box-shadow: -4px 0 24px rgba(41,37,31,0.12);
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--champagne) 30%);
+  color: var(--olive);
+  font: 600 11px/1 "Inter", Arial, sans-serif;
+  letter-spacing: .18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+.mobile-nav-link:hover { color: var(--champagne); }
+
+.mobile-nav-share {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: var(--olive);
+  color: var(--ivory);
+  border: none;
+  font: 600 11px/1 "Inter", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mobile-nav-share svg { width: 15px; height: 15px; }
+
 @media (max-width: 980px) {
   .site-header { width: calc(100% - 54px); }
   .hero-content { grid-template-columns: minmax(0, 1fr) minmax(300px, .92fr); }
@@ -339,77 +416,146 @@
 }
 
 @media (max-width: 700px) {
-  .site-header { width: calc(100% - 38px); height: 74px; }
+  /* Header */
+  .site-header { width: calc(100% - 38px); height: 64px; }
   .brand-caption { display: none; }
   .top-nav { display: none; }
-  .header-cta { font-size: 8px; }
-  .hero-section { min-height: auto; padding: 100px 24px 70px; }
-  .hero-section::before { inset: 10px; }
-  .hero-section::after { inset: 16px; }
+  .header-cta { display: none; }
+  .mobile-menu-btn { display: flex; }
+
+  /* Hero */
+  .hero-section { min-height: auto; padding: 88px 20px 60px; }
+  .hero-section::before { inset: 8px; }
+  .hero-section::after { inset: 14px; }
   .hero-content { min-height: 0; grid-template-columns: 1fr; }
-  .hero-copy { padding: 29px 5px 0; }
-  .hero-title { font-size: clamp(4.2rem, 15vw, 6.7rem); }
-  .hero-art { height: min(92vw, 455px); margin-top: -6px; }
-  .hero-art .mandap-illustration { width: min(100%, 410px); }
-  .hero-art-note { right: 8%; bottom: 5px; font-size: 12px; }
+  .hero-copy { padding: 24px 4px 0; }
+  .hero-title { font-size: clamp(3.6rem, 13vw, 6rem); }
+  .hero-art { height: min(85vw, 400px); margin-top: -4px; }
+  .hero-art .mandap-illustration { width: min(100%, 380px); }
+  .hero-art-note { right: 6%; bottom: 4px; font-size: 11px; }
   .hero-side-note { display: none; }
-  .scroll-cue { bottom: 18px; font-size: 7px; }
+  .scroll-cue { bottom: 14px; font-size: 7px; }
   .hero-petals span:nth-child(2), .hero-petals span:nth-child(6) { display: none; }
-  .section-pad { padding: 78px 22px; }
-  .section-heading { margin-bottom: 37px; }
-  .invitation-section { padding-top: 69px; padding-bottom: 74px; }
-  .invitation-card { padding: 42px 25px; }
-  .invitation-message { font-size: 20px; }
-  .couple-grid { gap: 20px; }
-  .couple-person--groom { margin-top: 42px; }
-  .portrait-frame { margin-bottom: 17px; padding: 6px; }
-  .portrait-frame::after { inset: 11px; }
-  .portrait-monogram { font-size: 68px; }
-  .portrait-orbit { width: 85px; height: 85px; }
-  .couple-ampersand { top: 37%; width: 47px; height: 47px; font-size: 29px; }
-  .couple-person h3 { font-size: clamp(1.3rem, 5vw, 2rem); }
+  .hero-subtitle { font-size: 16px; margin: 18px 0 14px; }
+  .hero-date { font-size: 15px; }
+  .hero-venue { font-size: 9px; word-break: break-word; }
+  .hero-button { margin-top: 18px; width: 100%; justify-content: center; font-size: 10px; padding: 0 20px; }
+  .hero-family { font-size: 8px; }
+
+  /* Shared section padding */
+  .section-pad { padding: 68px 20px; }
+  .section-heading { margin-bottom: 32px; }
+  .section-heading > p { font-size: 17px; }
+
+  /* Invitation card */
+  .invitation-section { padding: 60px 16px 72px; }
+  .invitation-card { padding: 36px 20px; }
+  .invitation-card::before { inset: 10px; }
+  .invitation-corner--tl { top: 12px; left: 14px; }
+  .invitation-corner--tr { top: 12px; right: 14px; }
+  .invitation-corner--bl { bottom: 12px; left: 14px; }
+  .invitation-corner--br { bottom: 12px; right: 14px; }
+  .invitation-message { font-size: 17px; }
+
+  /* Couple section — single column on mobile */
+  .couple-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+  .couple-person { width: 100%; max-width: 320px; }
+  .couple-person--groom { margin-top: 0; }
+  .portrait-frame { max-width: 280px; margin-bottom: 14px; padding: 6px; }
+  .portrait-frame::after { inset: 10px; }
+  .portrait-monogram { font-size: 72px; }
+  .portrait-orbit { width: 90px; height: 90px; }
+  /* Ampersand between portraits — position relative in flow */
+  .couple-ampersand {
+    position: relative;
+    top: auto; left: auto;
+    transform: none;
+    width: 50px; height: 50px;
+    font-size: 28px;
+    order: 2;
+    margin: 0 auto;
+  }
+  .couple-person h3 { font-size: clamp(1.4rem, 5.5vw, 2rem); }
   .photo-edit-note { font-size: 14px; }
-  .event-card { padding: 23px 19px; }
-  .event-card h3 { font-size: 18px; }
-  .countdown-section { padding: 77px 22px 82px; }
-  .countdown-grid { gap: 7px; }
-  .countdown-unit { min-height: 82px; }
-  .countdown-number { font-size: clamp(2rem, 10vw, 3rem); }
-  .countdown-label { font-size: 7px; }
-  .venue-wrap { grid-template-columns: 1fr; gap: 39px; }
-  .venue-art-card { min-height: 380px; }
-  .venue-copy { padding: 0 3px; }
-  .family-card { padding: 42px 23px; }
-  .family-invitation-message { font-size: 18px; }
-  .family-placeholder-grid { grid-template-columns: 1fr; gap: 21px; }
+
+  /* Events */
+  .event-card { padding: 20px 16px; }
+  .event-card h3 { font-size: 17px; }
+  .event-time { display: flex; align-items: center; gap: 5px; }
+
+  /* Countdown */
+  .countdown-section { padding: 64px 20px 72px; }
+  .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .countdown-unit { min-height: 86px; }
+  .countdown-number { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .countdown-label { font-size: 8px; }
+
+  /* Venue */
+  .venue-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .venue-art-card { min-height: 300px; }
+  .venue-copy { padding: 0 2px; }
+  .venue-copy address { font-size: 15px; }
+  .venue-map iframe { height: min(260px, 72vw); }
+  .venue-actions { flex-wrap: wrap; gap: 14px; }
+
+  /* Family */
+  .family-card { padding: 36px 18px; }
+  .family-invitation-message { font-size: 17px; }
+  .family-placeholder-grid { grid-template-columns: 1fr; gap: 18px; }
   .family-placeholder small { font-size: 8px; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 13px; }
-  .gallery-tile-wrap--2 { margin-top: 28px; }
-  .gallery-tile-wrap--3 { grid-column: 1 / -1; width: min(75%, 340px); margin: 5px auto 0; }
-  .share-section { padding: 61px 22px; }
-  .share-card { padding: 48px 23px; }
-  .footer-nav { flex-wrap: wrap; gap: 13px 20px; }
+
+  /* Gallery */
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gallery-tile-wrap--2 { margin-top: 24px; }
+  .gallery-tile-wrap--3 { grid-column: 1 / -1; width: min(75%, 320px); margin: 4px auto 0; }
+
+  /* Share */
+  .share-section { padding: 56px 20px; }
+  .share-card { padding: 44px 20px; }
+  .share-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .share-btn { width: 100%; justify-content: center; font-size: 10px; }
+
+  /* Footer */
+  .footer-nav { flex-wrap: wrap; gap: 0; }
+  .footer-nav a { padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; font-size: 9px; }
 }
 
 @media (max-width: 420px) {
-  .hero-title { font-size: 16vw; }
-  .ganesha-mantra { font-size: 15px; }
-  .hero-subtitle { font-size: 16px; }
-  .hero-date { font-size: 15px; }
-  .hero-button { padding: 0 15px; font-size: 8px; }
+  .hero-title { font-size: 15vw; }
+  .ganesha-mantra { font-size: 14px; }
+  .hero-subtitle { font-size: 15px; }
+  .hero-date { font-size: 14px; }
+  .hero-button { font-size: 9px; }
+
   .events-grid { grid-template-columns: 1fr; }
-  .event-card, .event-card--featured { min-height: 245px; }
-  .event-icon { margin: 19px 0 14px; }
-  .event-description { margin-top: 18px; }
-  .venue-art-card { min-height: 320px; }
-  .venue-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .event-card, .event-card--featured { min-height: 230px; }
+  .event-icon { margin: 16px 0 12px; }
+  .event-description { margin-top: 14px; font-size: 15px; }
+
+  .venue-art-card { min-height: 260px; }
+  .venue-actions { flex-direction: column; gap: 14px; }
+
   .gallery-grid { grid-template-columns: 1fr; }
   .gallery-tile-wrap--2, .gallery-tile-wrap--3 { grid-column: auto; width: 100%; margin: 0; }
   .gallery-tile, .gallery-tile--2, .gallery-tile--3 { aspect-ratio: 1.05; }
-  .gallery-tile-caption { font-size: 16px; }
-  .lightbox-backdrop { padding: 15px; }
-  .lightbox-dialog { padding: 12px; }
-  .lightbox-close { top: 20px; right: 20px; }
+  .gallery-tile-caption { font-size: 15px; }
+
+  .lightbox-backdrop { padding: 12px; }
+  .lightbox-dialog { padding: 10px; }
+  .lightbox-close { top: 16px; right: 16px; }
+
+  .countdown-grid { gap: 8px; }
+  .countdown-number { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+
+  .invitation-card { padding: 28px 14px; }
+  .invitation-message { font-size: 16px; }
+
+  .portrait-frame { max-width: 240px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -583,9 +729,9 @@
   .gallery-photo-tile { aspect-ratio: 1; }
   .gallery-photo-tile:first-child { aspect-ratio: 1; }
   .gallery-photo-tile:nth-child(10) { aspect-ratio: 1; }
-  .lightbox-nav { width: 34px; height: 34px; }
-  .lightbox-nav--prev { left: -6px; }
-  .lightbox-nav--next { right: -6px; }
+  .lightbox-nav { width: 36px; height: 36px; }
+  .lightbox-nav--prev { left: 4px; }
+  .lightbox-nav--next { right: 4px; }
   .lightbox-nav svg { width: 15px; height: 15px; }
 }
 
@@ -646,116 +792,324 @@
 .event-card:has(.event-illustration) .event-icon { display: none; }
 
 /* ════════════════════════════════════════════════════════════════
-   DIVINE INTRO OVERLAY
+   SPLASH SCREEN OVERLAY
    ════════════════════════════════════════════════════════════════ */
 
-.divine-intro {
+/* Full-screen fixed overlay */
+.splash-overlay {
   position: fixed;
   inset: 0;
   z-index: 999;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
   overflow: hidden;
-  background: var(--ivory);
-  /* keeps the intro above everything */
 }
 
-/* Soft radial champagne glow */
-.divine-bg {
+
+/* Warm ivory + soft champagne radial glow background */
+.splash-bg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 48%,
-      color-mix(in srgb, var(--champagne) 18%) 0%,
-      transparent 70%),
-    radial-gradient(ellipse 100% 90% at 50% 50%,
-      color-mix(in srgb, var(--beige) 60%) 0%,
+    radial-gradient(ellipse 72% 65% at 50% 44%,
+      color-mix(in srgb, var(--champagne) 22%) 0%,
+      transparent 68%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,
+      color-mix(in srgb, var(--beige) 70%) 0%,
       var(--ivory) 100%);
   pointer-events: none;
 }
 
-/* Subtle floating petal dots behind the illustration */
-.divine-bg::before {
+/* ── Decorative corner brackets ──────────────────────────────────────────── */
+.splash-corner {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.splash-corner::before,
+.splash-corner::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle 2px at 15% 20%, color-mix(in srgb, var(--champagne) 45%) 100%, transparent),
-    radial-gradient(circle 1.5px at 85% 18%, color-mix(in srgb, var(--champagne) 40%) 100%, transparent),
-    radial-gradient(circle 2px at 72% 75%, color-mix(in srgb, var(--champagne) 35%) 100%, transparent),
-    radial-gradient(circle 1.5px at 28% 72%, color-mix(in srgb, var(--champagne) 38%) 100%, transparent),
-    radial-gradient(circle 2.5px at 50% 10%, color-mix(in srgb, var(--champagne) 30%) 100%, transparent);
+  background: var(--champagne);
+  opacity: 0.7;
+}
+
+.splash-corner::before { width: 1px; height: 100%; top: 0; }
+.splash-corner::after  { width: 100%; height: 1px; top: 0; }
+
+.splash-corner--tl { top: 20px;    left: 20px; }
+.splash-corner--tr { top: 20px;    right: 20px;  transform: scaleX(-1); }
+.splash-corner--bl { bottom: 20px; left: 20px;   transform: scaleY(-1); }
+.splash-corner--br { bottom: 20px; right: 20px;  transform: scale(-1); }
+
+/* ── Petal sparkle dots ───────────────────────────────────────────────────── */
+.splash-petal {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  border-radius: 50%;
+  background: var(--champagne);
   pointer-events: none;
 }
 
-/* SVG illustration container */
-.divine-art {
+/* ── Main card ────────────────────────────────────────────────────────────── */
+.splash-card {
   position: relative;
-  z-index: 1;
-  width: min(92vw, 460px);
-  height: min(103vw, 517px);   /* preserves 500:560 viewBox ratio */
-  color: var(--champagne);
-  filter: drop-shadow(0 10px 36px color-mix(in srgb, var(--champagne) 28%));
-}
-
-/* Text below illustration */
-.divine-text {
-  position: relative;
-  z-index: 1;
-  text-align: center;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 0;
+  width: min(94vw, 440px);
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 5vw, 40px) clamp(32px, 5vw, 48px);
+  background: var(--ivory);
+  border: 1px solid color-mix(in srgb, var(--champagne) 65%);
+  outline: 1px solid color-mix(in srgb, var(--champagne) 32%);
+  outline-offset: 7px;
+  box-shadow:
+    0 24px 70px rgba(41,37,31,0.10),
+    0 0 0 8px color-mix(in srgb, var(--ivory) 100%),
+    0 0 0 9px color-mix(in srgb, var(--champagne) 20%);
 }
 
-.divine-mantra {
-  margin: 0;
-  color: var(--olive);
-  font: 500 14px/1.4 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.12em;
+/* ── Top text ─────────────────────────────────────────────────────────────── */
+.splash-top-text {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.divine-blessing {
+.splash-mantra {
+  margin: 0 0 5px;
+  color: var(--champagne);
+  font: 500 15px/1.4 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.14em;
+}
+
+.splash-eyebrow {
   margin: 0;
   color: var(--muted-foreground);
-  font: italic 400 17px/1.4 "Cormorant Garamond", Georgia, serif;
+  font: italic 400 14px/1.4 "Cormorant Garamond", Georgia, serif;
   letter-spacing: 0.04em;
 }
 
-.divine-date {
-  margin: 2px 0 0;
-  color: var(--champagne);
-  font: 400 11px/1.4 "Inter", Arial, sans-serif;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+/* ── Photo oval ───────────────────────────────────────────────────────────── */
+.splash-photo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(76vw, 300px);
+  height: min(76vw, 300px);
+  margin: 0 auto 20px;
+  flex-shrink: 0;
 }
 
-/* Skip hint at bottom */
-.divine-skip {
+/* Outer and inner decorative rings */
+.splash-photo-ring {
   position: absolute;
-  bottom: 44px;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.splash-photo-ring--outer {
+  border: 1.5px solid color-mix(in srgb, var(--champagne) 70%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--champagne) 20%);
+  animation: splash-ring-spin 18s linear infinite;
+}
+
+.splash-photo-ring--inner {
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 42%);
+  border-style: dashed;
+  animation: splash-ring-spin 12s linear infinite reverse;
+}
+
+@keyframes splash-ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Gold dot accents positioned on the ring circumference */
+.splash-ring-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--champagne);
+  pointer-events: none;
+  /* position via CSS custom property --deg */
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  background: none;
-  border: none;
+  /* translate to radius then rotate */
+  transform:
+    rotate(var(--deg))
+    translateY(calc(-50% - min(37vw, 146px)))
+    translateX(-50%);
+  transform-origin: 50% 50%;
+}
+
+/* The circular photo itself */
+.splash-photo-cutout {
+  position: relative;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--champagne) 75%);
+  box-shadow:
+    0 8px 32px rgba(41,37,31,0.18),
+    inset 0 0 0 1px color-mix(in srgb, var(--champagne) 40%);
+  flex-shrink: 0;
+}
+
+.splash-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  animation: splash-photo-zoom 14s ease-in-out infinite alternate;
+}
+
+@keyframes splash-photo-zoom {
+  from { transform: scale(1);    }
+  to   { transform: scale(1.06); }
+}
+
+/* Soft vignette inside the circle */
+.splash-photo-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    transparent 55%,
+    color-mix(in srgb, var(--charcoal) 28%) 100%);
+  pointer-events: none;
+}
+
+/* ── Names block ──────────────────────────────────────────────────────────── */
+.splash-names-wrap {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.splash-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--champagne);
+  margin-bottom: 10px;
+}
+
+.splash-rule i {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+.splash-rule span {
+  font-size: 11px;
+}
+
+.splash-names {
+  margin: 0 0 8px;
+  color: var(--olive);
+  font: 400 clamp(2rem, 7vw, 3rem)/1 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.045em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.splash-names em {
+  color: var(--champagne);
+  font: italic 400 0.65em "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0;
+}
+
+.splash-date {
+  margin: 0;
   color: var(--muted-foreground);
-  font: 400 10px/1.4 "Inter", Arial, sans-serif;
+  font: 400 11px/1.6 "Inter", Arial, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  cursor: pointer;
-  padding: 10px 18px;
-  white-space: nowrap;
-  transition: color 0.2s ease;
 }
 
-.divine-skip:hover { color: var(--olive); }
+/* ── Enter button ─────────────────────────────────────────────────────────── */
+.splash-enter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
 
-/* Gold progress bar along the very bottom */
-.divine-progress {
+.splash-enter-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 1.5px solid var(--champagne);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.splash-enter-btn:hover {
+  background: color-mix(in srgb, var(--champagne) 10%);
+}
+
+.splash-enter-btn:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 6px;
+}
+
+.splash-enter-label {
+  position: relative;
+  z-index: 1;
+  color: var(--olive);
+  font: 600 12px/1 "Inter", Arial, sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+@keyframes splash-btn-pulse {
+  0%   { transform: scale(1);    opacity: 0.55; }
+  100% { transform: scale(1.8);  opacity: 0;    }
+}
+
+.splash-enter-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--champagne) 65%);
+  animation: splash-btn-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.splash-enter-ring--2 {
+  animation-delay: 1.2s;
+}
+
+.splash-enter-hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font: 400 9px/1.4 "Inter", Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.splash-progress {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -763,136 +1117,25 @@
   height: 2px;
   background: var(--champagne);
   transform-origin: left center;
-  z-index: 3;
-  opacity: 0.7;
+  z-index: 4;
+  opacity: 0.65;
 }
 
-/* Mobile tweaks */
+/* ── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 520px) {
-  .divine-art {
-    width: min(96vw, 360px);
-    height: min(96vw, 390px);
-  }
-  .divine-blessing { font-size: 15px; }
-  .divine-skip { font-size: 9px; bottom: 36px; }
+  .splash-card { padding: 22px 18px 28px; gap: 0; }
+  .splash-photo-wrap { width: min(72vw, 240px); height: min(72vw, 240px); margin-bottom: 16px; }
+  .splash-names { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .splash-enter-btn { width: 88px; height: 88px; }
+  .splash-corner { width: 38px; height: 38px; }
+  .splash-top-text { margin-bottom: 14px; }
+}
+
+@media (max-width: 380px) {
+  .splash-photo-wrap { width: 68vw; height: 68vw; }
+  .splash-names-wrap { margin-bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .divine-intro { display: none !important; }
-}
-
-/* ── divine-names (re-added after edit) ── */
-.divine-names {
-  margin: 4px 0 0;
-  color: var(--olive);
-  font: 400 clamp(1.4rem, 4vw, 2rem)/1 "Playfair Display", Georgia, serif;
-  letter-spacing: -0.04em;
-}
-
-/* ── Tighter layout on small phones ── */
-@media (max-width: 420px) {
-  .divine-intro { gap: 10px; }
-  .divine-art { width: 98vw; height: 110vw; }
-  .divine-text { gap: 3px; }
-  .divine-mantra { font-size: 12px; }
-  .divine-blessing { font-size: 14px; }
-}
-
-/* audio-toggle removed — music plays silently in background, no UI button */
-
-/* ════════════════════════════════════════════════════════════════
-   DIVINE INTRO — ENTER SPLASH (Phase 1)
-   ════════════════════════════════════════════════════════════════ */
-
-.divine-intro--splash {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.divine-splash-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-
-.divine-splash-names {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--olive);
-  font: 400 clamp(2.2rem, 7vw, 3.8rem)/1 "Playfair Display", Georgia, serif;
-  letter-spacing: -0.04em;
-}
-
-.divine-splash-names em {
-  color: var(--champagne);
-  font: italic 400 0.72em "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0;
-}
-
-.divine-splash-date {
-  margin: 0;
-  color: var(--champagne);
-  font: 400 11px/1 "Inter", Arial, sans-serif;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-/* Enter button */
-.divine-enter-btn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin-top: 10px;
-  width: 108px;
-  height: 108px;
-  border: 1px solid var(--champagne);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--olive);
-  cursor: pointer;
-  transition: background 0.25s ease;
-}
-
-.divine-enter-btn:hover { background: color-mix(in srgb, var(--champagne) 10%); }
-.divine-enter-btn:focus-visible { outline: 2px solid var(--champagne); outline-offset: 6px; }
-
-.divine-enter-label {
-  position: relative;
-  z-index: 1;
-  font: 500 13px/1 "Inter", Arial, sans-serif;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--olive);
-}
-
-/* Pulsing rings on the Enter button */
-@keyframes enter-pulse {
-  0%   { transform: scale(1);    opacity: 0.55; }
-  100% { transform: scale(1.75); opacity: 0;    }
-}
-
-.divine-enter-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--champagne) 65%);
-  animation: enter-pulse 2.2s ease-out infinite;
-  pointer-events: none;
-}
-
-.divine-enter-ring--2 { animation-delay: 1.1s; }
-
-.divine-enter-hint {
-  margin: 4px 0 0;
-  color: var(--muted-foreground);
-  font: 400 10px/1.4 "Inter", Arial, sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  .splash-overlay { display: none !important; }
 }
